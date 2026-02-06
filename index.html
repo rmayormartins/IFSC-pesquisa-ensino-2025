@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relatório de Gestão 2025 — Coordenadoria de Pesquisa, Inovação e Projetos de Ensino | IFSC São José</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ifsc-green: #1B5E20;
+    --ifsc-green-light: #2E7D32;
+    --ifsc-green-pale: #E8F5E9;
+    --ifsc-green-mid: #4CAF50;
+    --accent-gold: #F9A825;
+    --accent-orange: #EF6C00;
+    --accent-blue: #1565C0;
+    --accent-teal: #00897B;
+    --bg-warm: #FAFAF7;
+    --bg-card: #FFFFFF;
+    --text-primary: #1A1A1A;
+    --text-secondary: #555;
+    --text-muted: #888;
+    --border-light: #E8E8E4;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.10);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg-warm);
+    color: var(--text-primary);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    background: linear-gradient(135deg, #1B5E20 0%, #2E7D32 40%, #388E3C 70%, #1B5E20 100%);
+    position: relative;
+    overflow: hidden;
+    padding: 60px 40px 50px;
+    color: white;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: -10%;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(249,168,37,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+    animation: fadeSlideDown 0.6s ease;
+  }
+  .hero-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--accent-gold);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    animation: fadeSlideDown 0.6s ease 0.1s both;
+  }
+  .hero h1 span {
+    color: var(--accent-gold);
+  }
+  .hero-subtitle {
+    font-size: 18px;
+    opacity: 0.85;
+    max-width: 650px;
+    font-weight: 300;
+    animation: fadeSlideDown 0.6s ease 0.2s both;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 28px;
+    animation: fadeSlideDown 0.6s ease 0.3s both;
+  }
+  .hero-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    opacity: 0.8;
+  }
+  .hero-meta-item svg { width: 18px; height: 18px; opacity: 0.7; }
+
+  /* ========== MAIN ========== */
+  .main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ========== KPI STRIP ========== */
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    margin: -30px 0 48px;
+    position: relative;
+    z-index: 2;
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: fadeSlideUp 0.6s ease 0.4s both;
+  }
+  .kpi-item {
+    padding: 32px 28px;
+    text-align: center;
+    position: relative;
+    transition: background 0.3s;
+  }
+  .kpi-item:hover { background: var(--ifsc-green-pale); }
+  .kpi-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 20%;
+    height: 60%;
+    width: 1px;
+    background: var(--border-light);
+  }
+  .kpi-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: clamp(28px, 3.5vw, 38px);
+    font-weight: 500;
+    color: var(--ifsc-green);
+    line-height: 1.1;
+  }
+  .kpi-number .currency {
+    font-size: 0.55em;
+    opacity: 0.6;
+    vertical-align: super;
+  }
+  .kpi-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-top: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 500;
+  }
+
+  /* ========== SECTION ========== */
+  .section {
+    margin-bottom: 56px;
+    animation: fadeSlideUp 0.5s ease both;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .section-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-icon svg { width: 22px; height: 22px; }
+  .section-icon.green { background: var(--ifsc-green-pale); color: var(--ifsc-green); }
+  .section-icon.blue { background: #E3F2FD; color: var(--accent-blue); }
+  .section-icon.orange { background: #FFF3E0; color: var(--accent-orange); }
+  .section-icon.teal { background: #E0F2F1; color: var(--accent-teal); }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+  .section-title small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  /* ========== BUDGET VISUAL ========== */
+  .budget-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .budget-chart-card {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-md);
+    padding: 32px;
+  }
+  .donut-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+  }
+  .donut-wrapper {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+  .donut-wrapper svg {
+    width: 200px;
+    height: 200px;
+    transform: rotate(-90deg);
+  }
+  .donut-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .donut-center .amount {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--ifsc-green);
+  }
+  .donut-center .label {
+    font-size: 11px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .donut-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .legend-text { font-size: 14px; color: var(--text-secondary); }
+  .legend-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-left: auto;
+  }
+
+  /* Bar breakdown */
+  .bar-breakdown { display: flex; flex-direction: column; gap: 20px; }
+  .bar-item-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 6px;
+  }
+  .bar-item-label .name { font-size: 14px; color: var(--text-secondary); }
+  .bar-item-label .val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .bar-track {
+    height: 10px;
+    background: #F0F0EC;
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 100px;
+    transition: width 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* ========== PROJECT CARDS ========== */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 16px;
+  }
+  .project-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    padding: 24px;
+    border-left: 4px solid var(--ifsc-green-mid);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .project-card.teaching { border-left-color: var(--accent-blue); }
+  .project-card.sustainability { border-left-color: var(--accent-teal); }
+  .project-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+  .project-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .project-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .project-meta-row svg { width: 15px; height: 15px; flex-shrink: 0; }
+  .project-meta-row strong { color: var(--text-secondary); font-weight: 500; }
+
+  /* ========== IMPACT SECTION ========== */
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .impact-card {
+    background: var(--bg-card);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+    padding: 28px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .impact-card:hover { transform: translateY(-2px); }
+  .impact-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+  }
+  .impact-card.c1::before { background: var(--ifsc-green); }
+  .impact-card.c2::before { background: var(--accent-gold); }
+  .impact-card.c3::before { background: var(--accent-blue); }
+  .impact-card.c4::before { background: var(--accent-teal); }
+  .impact-card.c5::before { background: var(--accent-orange); }
+  .impact-card.c6::before { background: #7B1FA2; }
+  .impact-number {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 40px;
+    font-weight: 500;
+    color: var(--ifsc-green);
+    line-height: 1;
+  }
+  .impact-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    line-height: 1.4;
+  }
+
+  /* ========== TIMELINE ========== */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ifsc-green), var(--accent-blue), var(--accent-teal));
+    border-radius: 2px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+  }
+  .timeline-dot {
+    position: absolute;
+    left: -27px;
+    top: 6px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--ifsc-green);
+    border: 3px solid var(--bg-warm);
+    box-shadow: 0 0 0 2px var(--ifsc-green);
+  }
+  .timeline-item:nth-child(2) .timeline-dot { background: var(--accent-blue); box-shadow: 0 0 0 2px var(--accent-blue); }
+  .timeline-item:nth-child(3) .timeline-dot { background: var(--accent-teal); box-shadow: 0 0 0 2px var(--accent-teal); }
+  .timeline-item:nth-child(4) .timeline-dot { background: var(--accent-orange); box-shadow: 0 0 0 2px var(--accent-orange); }
+  .timeline-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  .timeline-title { font-size: 15px; font-weight: 600; color: var(--text-primary); }
+  .timeline-desc { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
+
+  /* ========== FOOTER ========== */
+  .footer {
+    background: var(--ifsc-green);
+    color: white;
+    padding: 40px;
+    margin-top: 60px;
+    text-align: center;
+  }
+  .footer-content { max-width: 1100px; margin: 0 auto; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .footer-text {
+    font-size: 14px;
+    opacity: 0.75;
+    line-height: 1.6;
+  }
+  .footer-text a { color: var(--accent-gold); text-decoration: none; }
+
+  /* ========== PRINT ========== */
+  @media print {
+    .hero { padding: 40px 30px; }
+    .kpi-strip { box-shadow: none; border: 1px solid #ddd; margin-top: 0; }
+    .project-card, .impact-card, .budget-chart-card { box-shadow: none; border: 1px solid #eee; }
+    body { background: white; }
+    .section { page-break-inside: avoid; }
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 900px) {
+    .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .kpi-item:nth-child(2)::after { display: none; }
+    .budget-visual { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+    .donut-container { flex-direction: column; }
+  }
+  @media (max-width: 600px) {
+    .hero { padding: 40px 20px; }
+    .kpi-strip { grid-template-columns: 1fr; }
+    .kpi-item::after { display: none !important; }
+    .impact-grid { grid-template-columns: 1fr; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .hero-meta { flex-direction: column; gap: 12px; }
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeSlideDown {
+    from { opacity: 0; transform: translateY(-15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .section:nth-child(2) { animation-delay: 0.1s; }
+  .section:nth-child(3) { animation-delay: 0.2s; }
+  .section:nth-child(4) { animation-delay: 0.3s; }
+  .section:nth-child(5) { animation-delay: 0.4s; }
+
+  /* Subtle texture on body */
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+  body > * { position: relative; z-index: 1; }
+
+  .highlight-box {
+    background: linear-gradient(135deg, var(--ifsc-green-pale), #F1F8E9);
+    border: 1px solid rgba(27, 94, 32, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .highlight-box strong { color: var(--ifsc-green); }
+
+  .tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tag.research { background: var(--ifsc-green-pale); color: var(--ifsc-green); }
+  .tag.teaching { background: #E3F2FD; color: var(--accent-blue); }
+  .tag.sustainability { background: #E0F2F1; color: var(--accent-teal); }
+</style>
+</head>
+<body>
+
+<!-- ========== HERO ========== -->
+<header class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Relatório de Gestão 2025
+    </div>
+    <h1>Coordenadoria de Pesquisa,<br>Inovação e <span>Projetos de Ensino</span></h1>
+    <p class="hero-subtitle">Prestação de contas e indicadores de desempenho da gestão de fomento à pesquisa, inovação e ensino no Campus São José.</p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+        IFSC — Campus São José
+      </div>
+      <div class="hero-meta-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+        Coord. Ramon Mayor Martins
+      </div>
+      <div class="hero-meta-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        pesquisa.sj@ifsc.edu.br
+      </div>
+      <div class="hero-meta-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        Exercício 2025
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ========== KPI STRIP ========== -->
+<div class="main">
+  <div class="kpi-strip">
+    <div class="kpi-item">
+      <div class="kpi-number"><span class="currency">R$</span>120<span style="font-size:0.6em">mil</span></div>
+      <div class="kpi-label">Orçamento PAT 2025</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-number" style="color: var(--ifsc-green-light);">14</div>
+      <div class="kpi-label">Bolsistas Contemplados</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-number" style="color: var(--accent-blue);">15</div>
+      <div class="kpi-label">Projetos Apoiados</div>
+    </div>
+    <div class="kpi-item">
+      <div class="kpi-number" style="color: var(--accent-teal);">3</div>
+      <div class="kpi-label">Editais Executados</div>
+    </div>
+  </div>
+
+  <!-- ========== ORÇAMENTO ========== -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon green">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="section-title">
+        <small>Gestão Financeira</small>
+        Distribuição Orçamentária
+      </div>
+    </div>
+
+    <div class="budget-visual">
+      <div class="budget-chart-card">
+        <div class="donut-container">
+          <div class="donut-wrapper">
+            <svg viewBox="0 0 200 200">
+              <!-- Pesquisa: 50500/120000 = 42.1% -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#E8F5E9" stroke-width="28"/>
+              <!-- Extension: 44% (starts at 0) -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#EF6C00" stroke-width="28"
+                stroke-dasharray="220.8 502.65" stroke-dashoffset="0" opacity="0.85"/>
+              <!-- Pesquisa: 42.1% -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#1B5E20" stroke-width="28"
+                stroke-dasharray="211.6 502.65" stroke-dashoffset="-220.8"/>
+              <!-- Ensino: 13.5% -->
+              <circle cx="100" cy="100" r="80" fill="none" stroke="#1565C0" stroke-width="28"
+                stroke-dasharray="67.9 502.65" stroke-dashoffset="-432.4"/>
+            </svg>
+            <div class="donut-center">
+              <div class="amount">R$ 120 mil</div>
+              <div class="label">PAT 2025</div>
+            </div>
+          </div>
+          <div class="donut-legend">
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #EF6C00;"></div>
+              <span class="legend-text">Extensão</span>
+              <span class="legend-value">R$ 52.800</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #1B5E20;"></div>
+              <span class="legend-text">Pesquisa</span>
+              <span class="legend-value">R$ 50.500</span>
+            </div>
+            <div class="legend-item">
+              <div class="legend-dot" style="background: #1565C0;"></div>
+              <span class="legend-text">Ensino</span>
+              <span class="legend-value">R$ 16.200</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="budget-chart-card">
+        <div style="font-size:14px; font-weight:600; color: var(--text-secondary); margin-bottom:24px; text-transform:uppercase; letter-spacing:0.8px;">Detalhamento por Categoria</div>
+        <div class="bar-breakdown">
+          <div>
+            <div class="bar-item-label">
+              <span class="name">Assistência ao Estudante (Pesq.)</span>
+              <span class="val" style="color: var(--ifsc-green);">R$ 42.000</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:84%; background: var(--ifsc-green);"></div></div>
+          </div>
+          <div>
+            <div class="bar-item-label">
+              <span class="name">Assistência ao Estudante (Ensino)</span>
+              <span class="val" style="color: var(--accent-blue);">R$ 11.200</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:22.4%; background: var(--accent-blue);"></div></div>
+          </div>
+          <div>
+            <div class="bar-item-label">
+              <span class="name">Auxílio ao Servidor (Pesq. + Ensino)</span>
+              <span class="val" style="color: var(--accent-teal);">R$ 10.000</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:20%; background: var(--accent-teal);"></div></div>
+          </div>
+          <div>
+            <div class="bar-item-label">
+              <span class="name">Apoio a Eventos</span>
+              <span class="val" style="color: var(--accent-orange);">R$ 3.500</span>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:7%; background: var(--accent-orange);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== IMPACTO ========== -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon orange">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <div class="section-title">
+        <small>Indicadores</small>
+        Impacto em Números
+      </div>
+    </div>
+
+    <div class="impact-grid">
+      <div class="impact-card c1">
+        <div class="impact-number">14</div>
+        <div class="impact-label">Bolsistas de Pesquisa<br>e Ensino contemplados</div>
+      </div>
+      <div class="impact-card c2">
+        <div class="impact-number">13</div>
+        <div class="impact-label">Docentes orientadores<br>participantes</div>
+      </div>
+      <div class="impact-card c3">
+        <div class="impact-number">11</div>
+        <div class="impact-label">Projetos de Pesquisa<br>e Inovação</div>
+      </div>
+      <div class="impact-card c4">
+        <div class="impact-number">4</div>
+        <div class="impact-label">Projetos de Ensino<br>aprovados</div>
+      </div>
+      <div class="impact-card c5">
+        <div class="impact-number" style="font-size: 28px;"><span style="font-size:0.6em;">R$</span> 66.700</div>
+        <div class="impact-label">Investidos em Pesquisa<br>e Ensino</div>
+      </div>
+      <div class="impact-card c6">
+        <div class="impact-number">6+</div>
+        <div class="impact-label">Áreas do conhecimento<br>contempladas</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJETOS PESQUISA ========== -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon green">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+      </div>
+      <div class="section-title">
+        <small>Chamada Interna 12/2025</small>
+        Projetos de Pesquisa e Inovação
+      </div>
+    </div>
+
+    <div class="highlight-box">
+      <strong>10 bolsas de R$ 700,00/mês</strong> com duração de 6 meses (junho a dezembro de 2025), totalizando <strong>R$ 42.000</strong> em assistência estudantil, além de <strong>R$ 5.000</strong> em auxílio financeiro ao servidor. Projetos multidisciplinares abrangendo áreas de engenharia, meio ambiente, educação, saúde, telecomunicações e tecnologia.
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Modelo eletrotérmico para baterias de íons de Lítio</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Samuel Luna de Abreu
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Luan de Barros
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Dados meteorológicos em escala local com equipamentos de baixo custo</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Paulo Henrique O. P. de Amorim
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Lethicia Schreiber da Costa
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Rede de sensores de baixo custo para monitoramento da qualidade do ar</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Marcelo Luiz Pereira
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Rayan Matos dos Santos
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Educação Ambiental no Centro Municipal Escola do Mar — São José/SC</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Luciana G. Lohn
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Rose Mari Gomes
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Rádio Escolar do IFSC: Práticas de letramento na formação discente</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Kayron C. Bevilaqua
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Guilherme da S. Ribeiro
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Ilhas de Calor em São José: Aprendizagem Baseada em Projetos no Ensino Médio</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Humberto Luz Oliveira
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Vinicius Anjos de Matos
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Evasão escolar no Ensino Superior: Licenciatura em Química do IFSC</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Franciane Dutra de Souza
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Rafael Lapolli da S. Venera
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Plataforma de jogos digitais para feira de conclusão do Técnico em Telecom</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Ederson Torresini
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Léo Jung Neves
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Kits didáticos para ensino de programação e eletrônica no Integrado</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Clayrton M. Henrique
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Marcos Vinicius Faustino
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Sistema de baixo custo para contagem de colônias microbianas via visão computacional</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Adilson Jair Cardoso
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Mirella Barros Carneiro
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card" style="border-left-color: var(--text-muted); opacity: 0.8;">
+        <span class="tag research">Pesquisa</span>
+        <div class="project-title" style="margin-top: 10px;">Impacto da posição da unidade evaporadora split no conforto térmico</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Orientador:</strong> Rogerio Vilain
+          </div>
+          <div class="project-meta-row" style="font-style: italic;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            Sem bolsista (auxílio ao servidor)
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROJETOS ENSINO ========== -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon blue">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+      </div>
+      <div class="section-title">
+        <small>DIREN/PROEN 01/2025 + Edital nº 28/2025</small>
+        Projetos de Ensino
+      </div>
+    </div>
+
+    <div class="highlight-box" style="background: linear-gradient(135deg, #E3F2FD, #E8EAF6); border-color: rgba(21,101,192,0.15);">
+      <strong style="color: var(--accent-blue);">Edital DIREN/PROEN 01/2025:</strong> 2 bolsas de R$ 700/mês por 8 meses = <strong style="color: var(--accent-blue);">R$ 11.200</strong> em assistência estudantil + R$ 5.000 em auxílio ao servidor.<br>
+      <strong style="color: var(--accent-teal);">Edital nº 28/2025 (Sustentabilidade):</strong> 2 projetos com bolsas e apoio ao pesquisador = <strong style="color: var(--accent-teal);">R$ 7.000</strong> (nov–dez 2025).
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card teaching">
+        <span class="tag teaching">Ensino</span>
+        <div class="project-title" style="margin-top: 10px;">Esporte Educacional: Cidadania, Permanência e Êxito no IFSC</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Coord.:</strong> Anderson Honorato
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Gabriela Beatriz
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card teaching">
+        <span class="tag teaching">Ensino</span>
+        <div class="project-title" style="margin-top: 10px;">Horta Urbana Sustentável no IFSC-SJE: Espaço de Práticas</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Coord.:</strong> Paula Alves Aguiar
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Amanda Kaori Siratsute
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card sustainability">
+        <span class="tag sustainability">Sustentabilidade</span>
+        <div class="project-title" style="margin-top: 10px;">Projeto de Ensino com Foco em Sustentabilidade — Vitor Sales</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Coord.:</strong> Vitor Sales Dias da Rosa
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Izaura Elfridahack
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card sustainability">
+        <span class="tag sustainability">Sustentabilidade</span>
+        <div class="project-title" style="margin-top: 10px;">Projeto de Ensino com Foco em Sustentabilidade — Paula Aguiar</div>
+        <div class="project-meta">
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <strong>Coord.:</strong> Paula Alves Aguiar
+          </div>
+          <div class="project-meta-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 14l9-5-9-5-9 5 9 5zm0 7l-9-5 9-5 9 5-9 5z"/></svg>
+            <strong>Bolsista:</strong> Marcia Gilmara M. Vieira
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CRONOLOGIA ========== -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon teal">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div class="section-title">
+        <small>Ações da Coordenadoria</small>
+        Linha do Tempo 2025
+      </div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">1º Semestre 2025</div>
+        <div class="timeline-title">Publicação e execução do Edital Chamada Interna 12/2025</div>
+        <div class="timeline-desc">Seleção e aprovação de 10 bolsistas para projetos de pesquisa oriundos da Chamada Interna 18/2024.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">Junho – Dezembro 2025</div>
+        <div class="timeline-title">Pagamento de bolsas de pesquisa</div>
+        <div class="timeline-desc">Desembolso mensal de R$ 700/bolsista, totalizando R$ 42.000 em assistência estudantil.</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025</div>
+        <div class="timeline-title">Execução de Editais de Ensino</div>
+        <div class="timeline-desc">DIREN/PROEN 01/2025 (2 bolsistas, 8 meses) + Edital nº 28/2025 com foco em sustentabilidade (2 projetos, nov–dez).</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-date">2025</div>
+        <div class="timeline-title">Apoio a Eventos e Auxílio ao Servidor</div>
+        <div class="timeline-desc">R$ 3.500 em apoio a eventos (Prof. Vinicius) + R$ 10.000 em auxílio financeiro ao servidor (Pesquisa e Ensino).</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ÁREAS ========== -->
+  <section class="section">
+    <div class="section-header">
+      <div class="section-icon green">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zm10 0a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+      </div>
+      <div class="section-title">
+        <small>Diversidade Temática</small>
+        Áreas do Conhecimento Contempladas
+      </div>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+      <span style="background: #E8F5E9; color: #1B5E20; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Engenharia & Energia</span>
+      <span style="background: #E3F2FD; color: #1565C0; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Meio Ambiente & Sustentabilidade</span>
+      <span style="background: #FFF3E0; color: #EF6C00; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Telecomunicações</span>
+      <span style="background: #F3E5F5; color: #7B1FA2; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Educação & Letramento</span>
+      <span style="background: #E0F2F1; color: #00897B; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Tecnologia & Visão Computacional</span>
+      <span style="background: #FCE4EC; color: #C62828; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Microbiologia & Saúde</span>
+      <span style="background: #FFFDE7; color: #F57F17; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Esporte & Cidadania</span>
+      <span style="background: #E8EAF6; color: #283593; padding: 10px 20px; border-radius: 100px; font-size: 14px; font-weight: 500;">Climatologia Urbana</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- ========== FOOTER ========== -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-logo">IFSC — Campus São José</div>
+    <p class="footer-text">
+      Coordenadoria de Pesquisa, Inovação e Projetos de Ensino<br>
+      Coordenador: Ramon Mayor Martins — <a href="mailto:pesquisa.sj@ifsc.edu.br">pesquisa.sj@ifsc.edu.br</a><br><br>
+      Documento elaborado como prestação de contas à comunidade acadêmica.<br>
+      Exercício 2025.
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
